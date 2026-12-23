@@ -1,26 +1,29 @@
 from collections import deque
 def solution(maps):
-    distance = 1
-    row = len(maps)
-    col = len(maps[0])
-    visited = [False] * (row * col)
-    queue = deque()
-    queue.append((0, 0, distance))
-    visited[0] = True
-    dy = [-1, 1, 0, 0]
-    dx = [0, 0, -1, 1]
+    dr = [0, 0, 1, -1]
+    dc = [1, -1, 0, 0]
+    rsize = len(maps)
+    csize = len(maps[0])
+    visited = [[False] * csize for _ in range(rsize)]
     
-    while queue:
-        y, x, distance = queue.popleft()
-        if y == row-1 and x == col-1:
-            return distance
-            
+    
+    
+    q = deque()
+    q.append((0, 0, 1))
+    while q:
+        r, c, d = q.popleft()
+        if r == rsize - 1 and c == csize - 1:
+            return d
         for i in range(4):
-            ny = y + dy[i]
-            nx = x + dx[i]
-            
-            if 0<=ny<row and 0<=nx<col and maps[ny][nx] and not visited[ny*col + nx]:
-                visited[ny*col + nx] = True
-                queue.append((ny, nx, distance+1))
-        
+            r2, c2 = r, c
+            r2 += dr[i]
+            c2 += dc[i]
+            if r2 < 0 or c2 < 0 or r2 >= rsize or c2 >= csize:
+                continue
+            if maps[r2][c2] and not visited[r2][c2]:
+                visited[r2][c2] = True
+                q.append((r2, c2, d + 1))
+                
+                
+                
     return -1
