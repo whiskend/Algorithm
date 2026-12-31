@@ -1,19 +1,15 @@
-from itertools import permutations
 def solution(k, dungeons):
-    counts = []
-    ad = list(permutations(dungeons))
-    origin = k
-    
-    while ad:
-        count = 0
-        k = origin
-        dun = ad.pop()
-        for d in dun:
-            if k >= d[0] and k - d[1] >= 0:
-                k -= d[1]
-                count += 1
-            else:
-                continue
-        counts.append(count)
-    
-    return max(counts)
+    answer = -1
+    size = len(dungeons)
+    visited = [False] * len(dungeons)
+    def dfs(k, count):
+        nonlocal answer
+        answer = max(answer, count)
+        for i in range(size):
+            require, cost = dungeons[i]
+            if not visited[i] and k >= require:
+                visited[i] = True
+                dfs(k-cost, count+1)
+                visited[i] = False
+    dfs(k, 0)
+    return answer
