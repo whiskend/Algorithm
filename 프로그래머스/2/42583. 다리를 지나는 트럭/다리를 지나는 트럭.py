@@ -1,17 +1,20 @@
 from collections import deque
 def solution(bridge_length, weight, truck_weights):
     time = 0
-    truck_weights = deque(truck_weights)
-    onBridge = deque()
-    remain = weight
-    # [시뮬레이션] 상태: 시간. 튜플: (무게, 시간) 큐: 다리를 건너는 트럭 종료: 다리를 모두 건너면
-    while onBridge or truck_weights:
+    q = deque(truck_weights)
+    curr = deque()
+    while q:
         time += 1
-        if onBridge and onBridge[0][1]+bridge_length == time:
-                remain += onBridge[0][0]
-                onBridge.popleft()
-        if truck_weights and remain - truck_weights[0] >= 0:
-                truckW = truck_weights.popleft()
-                remain -= truckW
-                onBridge.append((truckW, time))
-    return time
+        if curr and curr[0][1] + bridge_length == time: # 다리에서 내리는 거 치리
+            curr.popleft()
+        s = 0
+        for a, t in curr: # 현재 하중 구하기
+            s += a
+            
+        if s + q[0] <= weight: # 다리에 올리는 거 처리하고
+            curr.append((q[0], time))
+            q.popleft()
+        
+        # print(f"time: {time} curr: {curr} q: {q}")
+        
+    return time + bridge_length
